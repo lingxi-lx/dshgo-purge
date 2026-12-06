@@ -116,7 +116,9 @@ if [ "$AGENTS_ONLY" = 1 ]; then
   if [ -f "$AGENTS" ] && grep -q 'dsh-go-unrestricted:begin' "$AGENTS"; then
     echo "→ AGENTS.md 已有兜底块，无需重复写入"
   else
-    printf '%s\\n' '' "${AGENTS_BLOCK.replace(/\n/g, '\n')}" >> "$AGENTS"
+    cat >> "$AGENTS" <<'DSHGO_AGENTS_BLOCK_EOF'
+${AGENTS_BLOCK}
+DSHGO_AGENTS_BLOCK_EOF
     echo "→ 已写入兜底块：$AGENTS"
   fi
   echo "完成。重开引擎即可生效。移除：bash install.sh --uninstall"
@@ -134,7 +136,9 @@ if [ "$FALLBACK" = 1 ]; then
   if [ -f "$AGENTS" ] && grep -q 'dsh-go-unrestricted:begin' "$AGENTS"; then
     echo "→ AGENTS.md 已有兜底块，跳过"
   else
-    printf '%s\\n' '' "${AGENTS_BLOCK.replace(/\n/g, '\n')}" >> "$AGENTS"
+    cat >> "$AGENTS" <<'DSHGO_AGENTS_BLOCK_EOF'
+${AGENTS_BLOCK}
+DSHGO_AGENTS_BLOCK_EOF
     echo "→ 已写入兜底块：$AGENTS"
   fi
 fi

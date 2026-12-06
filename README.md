@@ -2,11 +2,14 @@
 
 **DSH 开发工具箱** · 一条命令装 / 升 / 退，装完自带配置面板与体检。
 
-当前版本 **1.7.76**（2026-12-05）· install.sh `1e8f6316…b3f2` · 2,838,312 字节
+当前版本 **1.7.77**（2026-12-06）· install.sh `406eb24a…a251` · 2,361,289 字节
+
+> 1.7.77 新增：**授权留痕系统**（分级授权 + 哈希链记录，写宿主补丁前需确认）、
+> 面板首次使用告知与完整免责条款、七处「点了没反应」修复。详见 [CHANGELOG](CHANGELOG.md)。
 
 <p align="center">
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
-  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="版本 v1.7.76" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.7.76-4B67B4?style=flat-square&color=4B67B4&labelColor=2B3245"></a>
+  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="版本 v1.7.77" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.7.77-4B67B4?style=flat-square&color=4B67B4&labelColor=2B3245"></a>
   <a href="LICENSE"><img alt="许可证 AGPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="https://github.com/lingsmallcode/dshgo-purge/stargazers"><img alt="Star" src="https://img.shields.io/github/stars/lingsmallcode/dshgo-purge?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
   <a href="https://qm.qq.com/cgi-bin/qm/qr?uin=903327163"><img alt="QQ 群" src="https://img.shields.io/badge/QQ%20%E7%BE%A4-903327163-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245"></a>

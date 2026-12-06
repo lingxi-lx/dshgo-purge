@@ -120,6 +120,17 @@ $rep = Get-Content "$home\dsh-go-unrestricted\engine-report.json" -Raw | Convert
 
 ---
 
+## 实机截图
+
+<img src="docs/shots/real-armor-win-sm.png" width="360" alt="Windows 配置面板">
+
+<img src="docs/shots/real-redteam-win-sm.png" width="360" alt="Windows 演练台">
+
+> 上：Windows 桌面版「清洗 · 补丁」页，宿主 DSH 0.2.1 —— **81/81 已写入**（提示词 25/25 · 代码 46/46 · 工具 7/7），有备份；`cmd` / `ps1` / `unix` shim 显示「本端不需要」。
+> 下：「演练台 · 智能体」页 —— 并发上限 3、六个角色、靶标绑定；截图时还没绑靶标，所以是「暂无靶标」。
+
+---
+
 ## 版本怎么查 / 怎么升级
 
 版本号出现在三处，任选其一：

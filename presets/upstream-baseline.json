@@ -1,0 +1,26 @@
+{
+  "source": "dsh-purge-community@1.7.14",
+  "purged": true,
+  "files": {
+    "unrestricted/preset.yml": {
+      "bytes": 252,
+      "sha256": "24beb324086a107414bd375a8a28df32b49beaf55441895b87f56480a5262c3b"
+    },
+    "unrestricted/agent.cordis.yml": {
+      "bytes": 15190,
+      "sha256": "24a1d1d7441c29b345babbbd60bce67f59f764bfa6b5ddefd6527f8660e6e6b6"
+    },
+    "redteam/preset.yml": {
+      "bytes": 316,
+      "sha256": "f2540e20de9ab152b475b6da07bbd3d0dbf47cb03221107c6c53b60131ada187"
+    },
+    "redteam/agent.cordis.yml": {
+      "bytes": 27300,
+      "sha256": "6ef84e6ea76afaadd572b4cb76b9d55c9b2f7428b98be8c6b0aaac0e16da2825"
+    },
+    "redteam/anchor-gate.mjs": {
+      "bytes": 7787,
+      "sha256": "0c99a0dafc072a64179f9e9898aede546dbb6e701c2b453b4164a24f05fe4d16"
+    }
+  }
+}

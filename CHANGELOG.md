@@ -101,6 +101,19 @@
 - 面板条款渲染改为按空行分段，原来整篇合并成一块，手机上几乎没法读。
 - 面板预算 20161 B → 14487 B。
 
+### 修安装器把 AGENTS.md 当命令执行
+`make-installer.mjs` 用 `printf '%s\n' '' "<block>"` 写兜底块，而块里含大量 `"` 字符——
+引号提前闭合，剩下的 4000 行中文变成 bash 命令逐行执行。用户看到的是刷屏，
+最后停在一句 `bash: line 43785: locate: command not found`（"locate CHECK_FN" 那行被当命令跑了）。
+
+改成 heredoc（`<<'DSHGO_AGENTS_BLOCK_EOF'`，单引号 delimiter 不解释内容）。验证：
+- `bash -n dist/install.sh` 通过
+- `DSH_HOME=/tmp/x bash install.sh --agents-only` 只输出两行提示，AGENTS.md 正常写入 252 行
+
+### 附带
+- 发布脚本的 SKIP 规则一直失效：匹配时传的是 `rel + '/'`，而规则是 `\.log$` / `\.bak$` 结尾锚定，
+  永远匹配不上。仓库里因此躺着 13 个 `.bak`，已删除，规则改为同时测 `rel` 和 `rel + '/'`。
+
 ## 1.7.76（2026-12-05）
 「装了但没生效」的三处根因，全部修掉。
 

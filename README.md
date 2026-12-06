@@ -142,6 +142,10 @@ Test-Path "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\dsh-unrestricted-
 
 **4 · 解封 `app.asar`**：桌面宿主是 sealed `resources\app.asar`，补丁要改写里面的文件。面板「维护」段 →「一键解封」→ 自动重启一次；判定是 `resources\app\` 与 `resources\app.asar.bak` 同时存在。
 
+<img src="docs/shots/real-armor-win-sm.png" width="300" alt="Windows 配置面板">
+
+> Windows 桌面版实际界面（宿主 DSH 0.2.1，81/81 写入；提示词 25/25 · 代码 46/46 · 工具 7/7）。
+
 > **如果这个插件替你省过事，点右上角 Star。** 星标是它唯一能拿到的资源——决定下一个人搜索时能不能翻到，
 > 也决定我还值不值得继续跟宿主版本。不收钱、不放广告、不搞付费解锁。
 >

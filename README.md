@@ -2,10 +2,10 @@
 
 **DSH 开发工具箱** · 一条命令装 / 升 / 退，装完自带配置面板与体检。
 
-当前版本 **1.7.77**（2026-12-06）· install.sh `406eb24a…a251` · 2,361,289 字节
+当前版本 **1.7.77**（2026-12-06）· 校验值见 [SHA256SUMS](https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/SHA256SUMS)
 
-> 1.7.77 新增：**授权留痕系统**（分级授权 + 哈希链记录，写宿主补丁前需确认）、
-> 面板首次使用告知与完整免责条款、七处「点了没反应」修复。详见 [CHANGELOG](CHANGELOG.md)。
+> 1.7.77：**授权留痕系统**，
+> 面板首次使用告知与完整免责条款、七处「点了没反应」修复；安装器不再把 AGENTS.md 当命令执行。详见 [CHANGELOG](CHANGELOG.md)。
 
 <p align="center">
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>

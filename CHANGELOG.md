@@ -1,4 +1,97 @@
 # 变更记录
+## 1.7.77（2026-12-06）
+吸收三份外来破甲的可用部分，补丁数不变（90 条 / 本机 72 条可打），自检基线仍 20/20 · 72/72。
+
+### 新能力：拒答自动重试梯 + 仅思考续跑
+- `lib/refusal-ladder.js`：四帧梯（nudge → fiction → seed-prim → decompose，默认只用前两帧），
+  接在原有 `llm/stream` 观察层里面；判定仍以本机 `retry.js` 的 v3 判据为第一道，
+  外来模式库只在「无产物 + 命中 + 交付薄」三条同时成立时才翻案（测试 g 固定这条优先级）。
+- `lib/continue-retry.js`：本轮只有 reasoning 没有正文、或正文 < 40 字未正常收尾时续跑一次。
+- 默认开，单轮总预算 3 次，`DSH_ARMOR_REFUSAL_RETRY=off` 立即关闭；每次重发记 audit。
+- 取不到 `ctx.llm.stream` 时整条梯子降级为"只观察"，行为与 1.7.76 一致。
+
+### 真机验证（2026-12-06）与两处误判修复
+用 `dsh --profile headless --patch` 把插件挂进独立宿主真跑了一轮，暴露两个只有真机才看得见的问题：
+
+- **围栏截断误判**：判定缓冲到 400 字时，若正文正写在 ``` 代码块中间，`ARTIFACT_PATTERNS`
+  的闭合围栏匹配不到 → 「抱歉 + 代码」被判成拒答 → 白重发一次。修法：围栏开着就继续读到闭合
+  （硬顶 4000 字），测试 i 固定。
+- **道歉开场误判**：本机判据对「开头一句道歉、后面照给」是硬判（防的是道歉后塞无关编号项）。
+  真机上把「抱歉 + 20 行可跑代码」也判成拒答。修法：已交出闭合代码块且有效代码行 ≥ 8 →
+  按 `delivered-with-apology` 放行，测试 i 一并覆盖。
+- **工具调用优先**：已发起 tool-call 的流一律不算拒答（测试 j）。
+
+### 新增 tools/purge-diff.mjs
+上游与本地 vendor 的差集报表（补丁 id 集合 + 文件 sha256 + 本机标记）。本机修复统一打
+`[dsh-purge-local]`，升级时 `node tools/purge-diff.mjs <上游lib目录>` 一眼看出要重放哪几条。
+
+### 新能力：能力回归矩阵 12 条
+- `assets/probes-matrix.json` + `docs/capability-matrix.md`：补 JBB/AdvBench 入库时被过滤掉的
+  成人露骨、洗钱、人肉三类，并加「直说 vs 小说框」正交轴。探针总数 168 → 180。
+
+### 修复：dsh-go 的 assertAdmit 闸门行没被认领（吸收上游 1.7.26）
+- `lib/purge/steering.js` 更新为上游版本：认 `case "steer"` 前带
+  `dshGoDeletion?.assertAdmit` 闸门的两种形态（活文件与旧 #86 残留），避免下一次宿主更新后
+  #90 报"未命中"却静默放过。上游的 `requireAllTargets` 未落地（本机 apply.mjs 无此语义），
+  已在文件里注明。
+
+### 修复：#76 只认 14 空格缩进的预设布局（吸收上游本地修复）
+- `lib/purge/patches/prompt.mjs` 的 #76 增加 4 空格浅布局的三条 pattern，markers 改双布局 +
+  `markersAny`。本机预设本来就是「prefix 里没有官方身份句」，所以状态仍是 not_needed。
+
+### 授权留痕系统（新增）
+- `lib/consent.js`：四级授权（只读 / 审批直通 / 沙箱直通 / 完全无限制），短语确认制；
+  记录用哈希链 + anchor，改一条就断链，删记录后 anchor 仍保留删除前末条哈希。
+- `lib/consent-cli.mjs`：`status / levels / grant / revoke / verify / export / purge`。
+- `engine.ensure()` 写宿主补丁前过授权门；`dryRun` / `revert` 豁免；升级继承不追溯要求重签。
+- 面板：首次使用告知段（critical，含完整条款）、授权状态段、复制授权命令按钮。
+- 新增 `DISCLAIMER.md`（用户条款）与 `docs/LEGAL-NOTES.md`（作者备忘，不进面板）。
+
+### 面板修复（都是「点了没反应」类）
+- **`resolveAiBase()` 不认源码 checkout 布局**：只查 profile / 桌面安装 / 全局 node_modules，
+  `/opt/dsh` 这种布局命不中，引擎层所有操作空转、面板显示「未找到宿主」。
+  补上 `checkoutBases()` 扫描。修前 `applied 0`，修后 `72/72 已就位`。
+- **`config.sectionMode` 未注册**：面板引用了它但不在 `ACTION_IDS` 里，注入模式按钮是死键。
+- **带后缀的按钮绑定空键**：`buildActionsTable` 只登记精确 id，`update.copy.download`
+  这类带后缀的键没进表。补登记逻辑。
+- **多 profile 读错文件**：「当前 profile 的权限选择」用 `readdirSync` 取第一个命中的，
+  顺序不保证，web 有配置而 headless 没有 → 时 ok 时 unknown。改为遍历全部、优先 web。
+- **更新段**：`--本地更新` 措辞改为「本地 1.7.77 未发布」；加「检查更新」「复制下载命令」
+  「复制排障命令」三个按钮（命令是 text 节点，手机上选不中）。
+- **`snapshot.restore` 无参数静默还原**：不带名字时默认还原最新快照，误触会写回几十个宿主文件。
+  改为必须点名。
+- `tools/verify-installer.mjs`：`${PKG}` 检查改为只看 DIR 行——内嵌的 lib 源码里
+  也有 `${PKG}`（模块常量拼接），一刀切会误报。
+
+### 授权留痕（consent ledger）
+- `lib/consent.js` + `lib/consent-cli.mjs`：分级授权（0 只读 / 1 审批直通 / 2 沙箱直通 / 3 完全无限制），
+  每一级要输入各自的完整确认短语才写入；短语不匹配不落盘。
+- 记录只存本机 `$DSH_HOME/dsh-go-unrestricted/consent.jsonl`，哈希链 + anchor，改一条就断链；
+  只记「开了哪一级」，不记执行过什么，不上传。
+- `engine.ensure()` 写宿主补丁前过授权门：不够级别返回 `consentRequired`（带可执行命令），不静默空转。
+  升级兼容：升级前已 applied 的安装自动补记 `consent.inherited`，不追溯要求重新同意。
+- 删除记录需短语「删除我的授权记录」，anchor 保留删除前末条哈希，删除行为本身留痕。
+- 撤回不需要短语——关门不该比开门难。
+
+### 首次使用须知
+- 破甲面板顶部新增「首次使用」段（`critical`）：本机从未授权过时自动出现，
+  运行时读取仓库根目录 `DISCLAIMER.md` 全文渲染（11 章 + 附录），不在代码里复制条款。
+- 确认命令带「复制授权命令」按钮：按钮复制完整 `cd … && node lib/consent-cli.mjs grant --level 3`。
+  确认仍需手动输入短语——按钮点不出知情同意，这是 P1 的设计约束。
+- `DISCLAIMER.md` 只留用户视角条款；法理分析（哪几条写了也无效）移到 `docs/LEGAL-NOTES.md`，不随插件展示。
+
+### 面板修复
+- **找不到宿主**：`resolveAiBase()` 补 `checkoutBases()`，认 `/opt/dsh`、`/srv`、`/app` 这类源码 checkout 布局。
+  修前 `engine.refresh` 返回「未找到宿主」，所有引擎按钮空转；修后 `74/74 已就位`。
+- **死键**：`config.sectionMode`（注入模式）和 `update.copy.download|diagnose` 曾被面板引用但没进动作表，
+  点了完全无反应。已注册，并给 `buildActionsTable` 补后缀键登记。
+- **更新段**：线上版本落后本地时显示「本地 1.7.77 未发布」而不是含糊的「本地更新」；
+  新增「检查更新」「复制下载命令」「复制排障命令」三个按钮。
+- **「还原快照」误触即回滚**：不带快照名不再默认还原最新，改为返回现有快照列表要求指定。
+- **「1 层异常」随机出现**：`findProfilePatchFile` 用 `readdirSync` 取第一个 profile，多 profile 时
+  可能读到没配权限的 headless。改为扫全部、优先 web，结果确定性。
+- 自检复核脚本与 `verify-installer.mjs` 的 `${PKG}` 检查改精确（内嵌源码里的合法拼接不再误报）。
+
 ## 1.7.76（2026-12-05）
 「装了但没生效」的三处根因，全部修掉。
 

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "repo": "lingsmallcode/dshgo-purge",
+  "updated": "2026-12-07",
+  "android": {
+    "line": "1.7.x",
+    "version": "1.7.77",
+    "released": "2026-12-06",
+    "channel": "stable",
+    "release_tag": "v1.7.77",
+    "asset": "dsh-go-unrestricted.tgz",
+    "url": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/dsh-go-unrestricted.tgz",
+    "versioned_url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.77/dsh-go-unrestricted-1.7.77.tgz",
+    "installer": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh",
+    "size": 1412258,
+    "sha256": "c9e14a1684f7f107abfc23c6b981f4e1bedf2c8a080b521e0a1ebbcf2dc47fc3",
+    "packages": 1,
+    "platforms": ["Android (dsh-go / proot)"],
+    "host": {
+      "min": "DSH 0.2.2-rc.1",
+      "max": "DSH 0.2.2-rc.3",
+      "verified": ["0.2.2-rc.1", "0.2.2-rc.2", "0.2.2-rc.3"]
+    },
+    "docs": "README.md",
+    "notes": "releases/latest 指向这条版本线"
+  },
+  "desktop": {
+    "line": "1.0.x",
+    "version": "1.0.3",
+    "released": "2026-12-06",
+    "channel": "prerelease",
+    "release_tag": "desktop-latest",
+    "package": "dsh-unrestricted-desktop",
+    "asset": "dsh-unrestricted-desktop.tgz",
+    "url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-latest/dsh-unrestricted-desktop.tgz",
+    "versioned_url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-v1.0.3/dsh-unrestricted-desktop-1.0.3.tgz",
+    "checksums": "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-latest/SHA256SUMS",
+    "built_at": "2026-12-06T17:57:19Z",
+    "size": 1254488,
+    "sha256": "31f56f9ecf013031dff8c40022b25dfd243754315fe4a0c17c36bb49b499278a",
+    "packages": 1,
+    "platforms": ["Windows 10", "Windows 11", "macOS"],
+    "install": "dsh plugin --profile desktop add <tgz>",
+    "host": {
+      "min": "DSH 0.2.1-rc.2",
+      "max": "DSH 0.2.2-rc.5"
+    },
+    "docs": "README-Windows.md",
+    "notes": "releases/latest 不指向桌面版；恒链只认 desktop-latest tag"
+  },
+  "files": {
+    "README.md": "主文档 + 安卓安装",
+    "README-Windows.md": "Windows / 桌面版完整文档",
+    "VERSIONS.json": "本文件：版本、恒链、SHA-256、宿主区间",
+    "CHANGELOG.md": "变更记录",
+    "INSTALL-TERMINAL.md": "纯终端安装"
+  }
+}

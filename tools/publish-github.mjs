@@ -61,7 +61,9 @@ function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name)
     const rel = relative(ROOT, full).split(sep).join('/')
-    if (SKIP.some((re) => re.test(rel + '/'))) continue
+    // 必须同时测 rel 和 rel + '/'：SKIP 里的 \.log$ / \.bak$ 是结尾锚定，
+    // 只喂带尾斜杠的串会让它们永远匹配不上（1.7.77 之前 13 个 .bak 就是这样漏进去的）。
+    if (SKIP.some((re) => re.test(rel) || re.test(rel + '/'))) continue
     if (entry.isDirectory()) walk(full, out)
     else if (entry.isFile()) out.push(rel)
   }

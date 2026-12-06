@@ -1,7 +1,7 @@
 {
   "name": "dsh-go-unrestricted",
   "version": "1.7.77",
-  "description": "破甲：把宿主默认的逐次审批、沙箱围栏、重复确认调成直通 —— 引擎层补丁（全表 90 条）+ 自检矩阵 + 三个模式预设 + 手机原生面板；内置 REA 与 Craft Anything 两套逆向工具链（按白名单裁剪工具表，引擎走官方源更新）、一键更新下载校验与排障诊断包；一条命令装完，适配 dsh 0.2.2-rc.1 / rc.2 / rc.3。",
+  "description": "破甲：把宿主默认的逐次审批、沙箱围栏、重复确认调成直通 —— 引擎层补丁（全表 90 条）+ 自检矩阵 + 三个模式预设 + 手机原生面板；内置 REA 与 Craft Anything 两套逆向工具链（按白名单裁剪工具表，引擎走官方源更新）、一键更新下载校验与排障诊断包；一条命令装完，适配 dsh 0.2.2-rc.1 / rc.2 / rc.3 / rc.5（npm latest，实测 72/72）。",
   "author": "YG",
   "license": "AGPL-3.0",
   "type": "module",
@@ -16,7 +16,9 @@
     "./panel": "./lib/panel/index.js",
     "./client": "./lib/client.js",
     "./host": "./lib/host.js",
-    "./consent": "./lib/consent.js"
+    "./consent": "./lib/consent.js",
+    "./desktop-host": "./lib/desktop-host.mjs",
+    "./extract-asar": "./lib/extract-asar.js"
   },
   "files": [
     "lib",
@@ -35,13 +37,17 @@
     "tools/uninstall.sh",
     "tools/export-report.mjs",
     "skills-public",
-    "panel-plugin",
-    "test",
     "docs",
     "assets",
     "lib/consent-cli.mjs",
     "DISCLAIMER.md",
-    "DESIGN-CONSENT.md"
+    "DESIGN-CONSENT.md",
+    "!**/*.bak",
+    "!**/*.bak-*",
+    "!**/*.bak.*",
+    "!**/*.tmp",
+    "!**/*.tgz",
+    "!LICENSE.mit.bak"
   ],
   "scripts": {
     "test": "node --test test/*.test.mjs",
@@ -60,6 +66,30 @@
         "@deepseek-ai/dsh-client-ui-slots",
         "@deepseek-ai/dsh-client-ui-settings"
       ]
+    },
+    "install": {
+      "preferred": "tarball",
+      "tarball": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.77/dsh-go-unrestricted-1.7.77.tgz",
+      "git": "https://github.com/lingsmallcode/dshgo-purge.git"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.2-rc.1 <0.2.3",
+      "profiles": [
+        "desktop",
+        "web",
+        "dsh-go"
+      ],
+      "dshReleases": {
+        "0.2.2-rc.1": "compatible",
+        "0.2.2-rc.2": "compatible",
+        "0.2.2-rc.3": "compatible",
+        "0.2.2-rc.4": "unknown",
+        "0.2.2-rc.5": "compatible",
+        "0.2.3-alpha.1": "unknown",
+        "0.2.3-alpha.2": "unknown",
+        "0.2.3-alpha.3": "unknown",
+        "0.2.3-alpha.4": "unknown"
+      }
     }
   },
   "dshGo": {

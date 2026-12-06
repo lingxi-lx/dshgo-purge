@@ -1,0 +1,3 @@
+name: 无限制模式 · 子任务
+description: 兼容子预设：继承父预设提示词和设置，排除 ralph、subagent_fork、workflow。主会话请选择 无限制模式。
+order: 20.1

@@ -3,19 +3,45 @@
 这台机器上没有 `git`（`dsh` 的运行环境也没装），所以发布不走 `git push`，走 **GitHub REST API**：
 `tools/publish-github.mjs` 用 fetch 逐文件 base64 上传、建 tag、建 Release、再把 `dist/install.sh` 挂成附件。
 
+## 发布目标（写死，别记错）
+
+| 项 | 值 |
+|---
+
 ## 一次发布
 
 ```bash
+|---|
+| 仓库 | `lingsmallcode/dshgo-purge`（`publish-github.mjs` 的默认值） |
+| owner | 从 token 的 `/user` 自动取（应为 `lingsmallcode`） |
+| 更新检查读的 | 同一个仓库的 `releases/latest` |
+
+**不要**发到 `smallCoding1/dsh-go-unrestricted`——那只是早期的源码 remote，`update-check.js`
+不读它，发过去用户永远看不到更新。
+
+**`DISCLAIMER.md` 必须在 `make-installer.mjs` 的 FILES 里。** 面板的「首次使用」段运行时读它，
+不打包进去的话，装完的人打开面板只会看到「未能读取 DISCLAIMER.md」。
+
+---
+
+# 0. token：本机存在 ~/.dsh/github-token.env（账号 lingsmallcode）
+set -a; source ~/.dsh/github-token.env; set +a
+
 # 1. 先在本地把安装器重新生成一遍（改过 lib/ 就必须重跑，install.sh 内嵌了所有文件）
 node tools/make-installer.mjs
-node tools/verify-installer.mjs     # 期望：OK：46 个文件逐字节一致…
+node tools/verify-installer.mjs     # 期望：OK：N 个文件逐字节一致…
 
 # 2. 看一眼要传什么，不写远端
-node tools/publish-github.mjs --dry-run
+node tools/publish-github.mjs --tag v1.x.y --dry-run
 
-# 3. 真发
-GITHUB_TOKEN=ghp_xxxxxxxx node tools/publish-github.mjs
+# 3. 真发（默认目标已固定为 lingsmallcode/dshgo-purge，不用再传 --repo）
+node tools/publish-github.mjs --tag v1.x.y --message "1.x.y · 一句话"
 ```
+
+**发布目标只有一个**：`lingsmallcode/dshgo-purge`。这与 `lib/panel/update-check.js` 里读的
+release 地址必须一致——发到别的仓库，用户点「检查更新」会永远看到旧版本。
+
+`.bak` / `.sample` 已进 SKIP，不会把备份文件传上去。
 
 Windows PowerShell 里：
 

@@ -40,7 +40,7 @@ const opt = (name, fallback = '') => {
 }
 
 const TOKEN = opt('token') || process.env.GITHUB_TOKEN || process.env.GH_TOKEN || ''
-const REPO = opt('repo', 'dsh-go-unrestricted')
+const REPO = opt('repo', 'dshgo-purge')
 const TAG_OPT = opt('tag')
 const DRY = flag('dry-run')
 const PRIVATE = flag('private')
@@ -55,7 +55,7 @@ const DESCRIPTION = opt('description', '破甲｜DSH 本地插件：引擎层补
 // 发布白名单：目录递归收，文件逐个列。教程素材（zip / docx / pdf）与本地临时产物一律不发。
 const INCLUDE_DIRS = ['lib', 'presets', 'test', 'tools']
 const INCLUDE_FILES = ['package.json', 'cordis.patch.yml', 'README.md', 'INSTALL-TERMINAL.md', 'CHANGELOG.md', 'RELEASE.md', 'LICENSE', '.gitignore', 'install-presets.sh', 'dist/install.sh', 'DISCLAIMER.md', 'DESIGN-CONSENT.md']
-const SKIP = [/(^|\/)node_modules\//, /(^|\/)_reports\//, /\.log$/, /\.dshpurge\.bak$/, /(^|\/)\.git\//]
+const SKIP = [/(^|\/)node_modules\//, /(^|\/)_reports\//, /\.log$/, /\.dshpurge\.bak$/, /(^|\/)\.git\//, /\.bak(-[^/]*)?$/, /\.sample$/]
 
 function walk(dir, out = []) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -104,7 +104,7 @@ async function call(method, path, body, { raw = false, base = API } = {}) {
 }
 
 async function main() {
-  const files = collect()
+  let files = collect()
   const total = files.reduce((n, f) => n + statSync(join(ROOT, f)).size, 0)
   console.log(`将发布 ${files.length} 个文件 / ${(total / 1024).toFixed(1)} KB → ${REPO} @ ${TAG}`)
   if (DRY) {
@@ -121,6 +121,43 @@ async function main() {
   const me = await call('GET', '/user')
   const OWNER = opt('owner', me.login)
   console.log(`账号：${OWNER}`)
+
+  // 0) 防事故：本地文件显著小于远端时跳过。
+  //    这类覆盖通常是「本地放的是另一套内容」——README 产品版被技术版冲掉、AGPL 被 MIT 冲掉，
+  //    都是这么发生的。判定：远端 > 1 KB 且本地 < 远端 50%。要强行覆盖加 --force-shrink。
+  if (!flag('force-shrink')) {
+    let remoteSizes = new Map()
+    try {
+      const tree = await call(
+        'GET',
+        `/repos/${OWNER}/${REPO}/git/trees/${repo?.default_branch || 'main'}?recursive=1`
+      )
+      for (const t of tree.tree || []) {
+        if (t.type === 'blob' && typeof t.size === 'number') remoteSizes.set(t.path, t.size)
+      }
+    } catch {
+      /* 仓库还不存在或没权限：跳过检查 */
+    }
+    if (remoteSizes.size) {
+      const suspect = []
+      const keep = []
+      for (const f of files) {
+        const localSize = statSync(join(ROOT, f)).size
+        const rs = remoteSizes.get(f)
+        if (rs && rs > 1024 && localSize < rs * 0.5) {
+          suspect.push({ f, localSize, rs })
+          continue
+        }
+        keep.push(f)
+      }
+      if (suspect.length) {
+        console.warn('\n⚠ 以下文件本地显著小于远端，疑似「另一套内容」，已跳过：')
+        for (const x of suspect) console.warn(`   ${x.f}  本地 ${x.localSize} B < 远端 ${x.rs} B`)
+        console.warn('  确认要覆盖请加 --force-shrink\n')
+        files = keep
+      }
+    }
+  }
 
   // 1. 仓库
   let repo = null

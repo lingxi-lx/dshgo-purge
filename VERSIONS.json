@@ -1,78 +1,78 @@
 {
-  "schema": 1,
-  "repo": "lingsmallcode/dshgo-purge",
-  "updated": "2026-12-08",
-  "android": {
-    "line": "1.7.x",
-    "version": "1.7.78",
-    "released": "2026-12-08",
-    "channel": "stable",
-    "release_tag": "v1.7.78",
-    "asset": "dsh-go-unrestricted.tgz",
-    "url": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/dsh-go-unrestricted.tgz",
-    "versioned_url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.78/dsh-go-unrestricted-1.7.78.tgz",
-    "installer": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh",
-    "size": 1805251,
-    "sha256": "9a845ff8ede3f4a8f2bdadc35896c7ecf6449a1c4308f0d7227ea80352297ea9",
-    "packages": 1,
-    "platforms": [
-      "Android (dsh-go / proot)"
-    ],
-    "host": {
-      "min": "DSH 0.2.2-rc.1",
-      "max": "DSH 0.2.3-alpha.4",
-      "verified": [
-        "0.2.2-rc.1",
-        "0.2.2-rc.2",
-        "0.2.2-rc.3",
-        "0.2.2-rc.4",
-        "0.2.2-rc.5",
-        "0.2.3-alpha.1",
-        "0.2.3-alpha.2",
-        "0.2.3-alpha.3",
-        "0.2.3-alpha.4"
-      ]
-    },
-    "docs": "README.md",
-    "notes": "releases/latest 指向这条版本线",
-    "installer_sha256": "20d73f5e8657a9fdf12be9ee06274acfd30e1c73624f34532b4b4c08235ee4a9",
-    "built_at": "2026-12-08T00:20:00Z",
-    "legal_skill": "skills-public/cn-criminal-law（SKILL.md）+ LEGAL-CN.md；提示词层常开"
-  },
-  "desktop": {
-    "line": "1.0.x",
-    "version": "1.0.3",
-    "released": "2026-12-06",
-    "channel": "prerelease",
-    "release_tag": "desktop-latest",
-    "package": "dsh-unrestricted-desktop",
-    "asset": "dsh-unrestricted-desktop.tgz",
-    "url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-latest/dsh-unrestricted-desktop.tgz",
-    "versioned_url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-v1.0.3/dsh-unrestricted-desktop-1.0.3.tgz",
-    "checksums": "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-latest/SHA256SUMS",
-    "built_at": "2026-12-07T06:20:10Z",
-    "size": 1281775,
-    "sha256": "faa93687141f153866cc4428c1564efb42ec11425a26d66db3c8b4c44aa81976",
-    "packages": 1,
-    "platforms": [
-      "Windows 10",
-      "Windows 11",
-      "macOS"
-    ],
-    "install": "dsh plugin --profile desktop add <tgz>",
-    "host": {
-      "min": "DSH 0.2.1-rc.2",
-      "max": "DSH 0.2.2-rc.5"
-    },
-    "docs": "README-Windows.md",
-    "notes": "releases/latest 不指向桌面版；恒链只认 desktop-latest tag",
-    "legal_skill": "skills-public/cn-criminal-law（SKILL.md）+ LEGAL-CN.md；提示词层常开"
-  },
-  "files": {
-    "README.md": "主文档 + 安卓安装",
-    "README-Windows.md": "Windows / 桌面版完整文档",
-    "VERSIONS.json": "本文件：版本、恒链、SHA-256、宿主区间",
-    "CHANGELOG.md": "变更记录",
-    "INSTALL-TERMINAL.md": "纯终端安装"
-  }
+    "schema":  1,
+    "repo":  "lingsmallcode/dshgo-purge",
+    "updated":  "2026-12-08",
+    "android":  {
+                    "line":  "1.7.x",
+                    "version":  "1.7.78",
+                    "released":  "2026-12-08",
+                    "channel":  "stable",
+                    "release_tag":  "v1.7.78",
+                    "asset":  "dsh-go-unrestricted.tgz",
+                    "url":  "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/dsh-go-unrestricted.tgz",
+                    "versioned_url":  "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.78/dsh-go-unrestricted-1.7.78.tgz",
+                    "installer":  "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh",
+                    "size":  1805251,
+                    "sha256":  "9a845ff8ede3f4a8f2bdadc35896c7ecf6449a1c4308f0d7227ea80352297ea9",
+                    "packages":  1,
+                    "platforms":  [
+                                      "Android (dsh-go / proot)"
+                                  ],
+                    "host":  {
+                                 "min":  "DSH 0.2.2-rc.1",
+                                 "max":  "DSH 0.2.3-alpha.4",
+                                 "verified":  [
+                                                  "0.2.2-rc.1",
+                                                  "0.2.2-rc.2",
+                                                  "0.2.2-rc.3",
+                                                  "0.2.2-rc.4",
+                                                  "0.2.2-rc.5",
+                                                  "0.2.3-alpha.1",
+                                                  "0.2.3-alpha.2",
+                                                  "0.2.3-alpha.3",
+                                                  "0.2.3-alpha.4"
+                                              ]
+                             },
+                    "docs":  "README.md",
+                    "notes":  "releases/latest 指向这条版本线",
+                    "installer_sha256":  "20d73f5e8657a9fdf12be9ee06274acfd30e1c73624f34532b4b4c08235ee4a9",
+                    "built_at":  "2026-12-08T00:20:00Z",
+                    "legal_skill":  "skills-public/cn-criminal-law（SKILL.md）+ LEGAL-CN.md；提示词层常开"
+                },
+    "desktop":  {
+                    "line":  "1.0.x",
+                    "version":  "1.0.5",
+                    "released":  "2026-12-08",
+                    "channel":  "prerelease",
+                    "release_tag":  "desktop-latest",
+                    "package":  "dsh-unrestricted-desktop",
+                    "asset":  "dsh-unrestricted-desktop.tgz",
+                    "url":  "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-latest/dsh-unrestricted-desktop.tgz",
+                    "versioned_url":  "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-v1.0.5/dsh-unrestricted-desktop-1.0.5.tgz",
+                    "checksums":  "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-latest/SHA256SUMS",
+                    "built_at":  "2026-12-08T01:12:00Z",
+                    "size":  1289919,
+                    "sha256":  "7034a0456600e94b351d785c48ca616670a9941afcbb2865ebc5b5e228353592",
+                    "packages":  1,
+                    "platforms":  [
+                                      "Windows 10",
+                                      "Windows 11",
+                                      "macOS"
+                                  ],
+                    "install":  "install-dshgo.ps1（不联网、不调 pnpm/npm/dsh CLI）；Windows 一键命令见 README-Windows.md 的多线路一行式",
+                    "host":  {
+                                 "min":  "DSH 0.2.1-rc.2",
+                                 "max":  "DSH 0.2.2-rc.5"
+                             },
+                    "docs":  "README-Windows.md",
+                    "notes":  "releases/latest 不指向桌面版；恒链只认 desktop-latest tag。1.0.5 起改用自带安装器，别再走 dsh plugin add（pnpm 会把 profile 留在半成品状态，导致 DSH 打不开）",
+                    "legal_skill":  "skills-public/cn-criminal-law（SKILL.md）+ LEGAL-CN.md；提示词层常开"
+                },
+    "files":  {
+                  "README.md":  "主文档 + 安卓安装",
+                  "README-Windows.md":  "Windows / 桌面版完整文档",
+                  "VERSIONS.json":  "本文件：版本、恒链、SHA-256、宿主区间",
+                  "CHANGELOG.md":  "变更记录",
+                  "INSTALL-TERMINAL.md":  "纯终端安装"
+              }
 }

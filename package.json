@@ -42,6 +42,7 @@
     "lib/consent-cli.mjs",
     "DISCLAIMER.md",
     "DESIGN-CONSENT.md",
+    "LEGAL-CN.md",
     "!**/*.bak",
     "!**/*.bak-*",
     "!**/*.bak.*",

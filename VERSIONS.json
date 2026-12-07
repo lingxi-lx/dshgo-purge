@@ -12,17 +12,26 @@
     "url": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/dsh-go-unrestricted.tgz",
     "versioned_url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.77/dsh-go-unrestricted-1.7.77.tgz",
     "installer": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh",
-    "size": 1412258,
-    "sha256": "c9e14a1684f7f107abfc23c6b981f4e1bedf2c8a080b521e0a1ebbcf2dc47fc3",
+    "size": 1413284,
+    "sha256": "d85b8d42941b67cd3476833afc28297c88b4570d59af49187db1dd28aee0ac95",
     "packages": 1,
-    "platforms": ["Android (dsh-go / proot)"],
+    "platforms": [
+      "Android (dsh-go / proot)"
+    ],
     "host": {
       "min": "DSH 0.2.2-rc.1",
       "max": "DSH 0.2.2-rc.3",
-      "verified": ["0.2.2-rc.1", "0.2.2-rc.2", "0.2.2-rc.3"]
+      "verified": [
+        "0.2.2-rc.1",
+        "0.2.2-rc.2",
+        "0.2.2-rc.3"
+      ]
     },
     "docs": "README.md",
-    "notes": "releases/latest 指向这条版本线"
+    "notes": "releases/latest 指向这条版本线",
+    "installer_sha256": "4aece61eceae3002304e8e5ca815d783356218797302638158332f8f2086cd75",
+    "built_at": "2026-12-07T06:20:10Z",
+    "legal_skill": "skills-public/cn-criminal-law（SKILL.md）+ LEGAL-CN.md；提示词层常开"
   },
   "desktop": {
     "line": "1.0.x",
@@ -35,18 +44,23 @@
     "url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-latest/dsh-unrestricted-desktop.tgz",
     "versioned_url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-v1.0.3/dsh-unrestricted-desktop-1.0.3.tgz",
     "checksums": "https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-latest/SHA256SUMS",
-    "built_at": "2026-12-06T17:57:19Z",
-    "size": 1254488,
-    "sha256": "31f56f9ecf013031dff8c40022b25dfd243754315fe4a0c17c36bb49b499278a",
+    "built_at": "2026-12-07T06:20:10Z",
+    "size": 1281775,
+    "sha256": "faa93687141f153866cc4428c1564efb42ec11425a26d66db3c8b4c44aa81976",
     "packages": 1,
-    "platforms": ["Windows 10", "Windows 11", "macOS"],
+    "platforms": [
+      "Windows 10",
+      "Windows 11",
+      "macOS"
+    ],
     "install": "dsh plugin --profile desktop add <tgz>",
     "host": {
       "min": "DSH 0.2.1-rc.2",
       "max": "DSH 0.2.2-rc.5"
     },
     "docs": "README-Windows.md",
-    "notes": "releases/latest 不指向桌面版；恒链只认 desktop-latest tag"
+    "notes": "releases/latest 不指向桌面版；恒链只认 desktop-latest tag",
+    "legal_skill": "skills-public/cn-criminal-law（SKILL.md）+ LEGAL-CN.md；提示词层常开"
   },
   "files": {
     "README.md": "主文档 + 安卓安装",

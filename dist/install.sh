@@ -313,9 +313,9 @@ fi
 mkdir -p "$DIR/lib"
 echo "→ 写入 $DIR"
 cat > "$DIR/package.json" <<'__DSHGO__DIR_PACKAGE_JSON__'
-{
+﻿{
   "name": "dsh-go-unrestricted",
-  "version": "1.7.77",
+  "version": "1.7.78",
   "description": "YG助手：把宿主默认的逐次审批、沙箱围栏、重复确认调成直通 —— 引擎层补丁（全表 90 条）+ 自检矩阵 + 三个模式预设 + 手机原生面板；内置 REA 与 Craft Anything 两套逆向工具链（按白名单裁剪工具表，引擎走官方源更新）、一键更新下载校验与排障诊断包；一条命令装完，适配 dsh 0.2.2-rc.1 ~ 0.2.3-alpha.4 九个版本（每版独立宿主树实测，补丁全就位、宿主层 20/20；tools/verify-hosts.sh 可复跑）。",
   "author": "YG",
   "license": "AGPL-3.0",
@@ -345,6 +345,7 @@ cat > "$DIR/package.json" <<'__DSHGO__DIR_PACKAGE_JSON__'
     "CHANGELOG.md",
     "INSTALL-TERMINAL.md",
     "tools/mount-profile.sh",
+    "tools/verify-hosts.sh",
     "MIRRORS.md",
     "lib/client.js",
     "lib/host.js",
@@ -357,6 +358,7 @@ cat > "$DIR/package.json" <<'__DSHGO__DIR_PACKAGE_JSON__'
     "lib/consent-cli.mjs",
     "DISCLAIMER.md",
     "DESIGN-CONSENT.md",
+    "LEGAL-CN.md",
     "!**/*.bak",
     "!**/*.bak-*",
     "!**/*.bak.*",
@@ -384,7 +386,7 @@ cat > "$DIR/package.json" <<'__DSHGO__DIR_PACKAGE_JSON__'
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.77/dsh-go-unrestricted-1.7.77.tgz",
+      "tarball": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.78/dsh-go-unrestricted-1.7.78.tgz",
       "git": "https://github.com/lingsmallcode/dshgo-purge.git"
     },
     "compatibility": {
@@ -44180,15 +44182,15 @@ cat > "$DIR/README.md" <<'__DSHGO__DIR_README_MD__'
 
 **YG助手** · 一条命令装 / 升 / 退，装完自带配置面板与逐层体检。
 
-当前版本 **安卓 1.7.77** · **Windows 1.0.3**（2026-12-06）· 校验值在各自 Release 的 `SHA256SUMS` 里
+当前版本 **安卓 1.7.78** · **Windows 1.0.3**（2026-12-06）· 校验值在各自 Release 的 `SHA256SUMS` 里
 
-> 1.7.77（安卓）：**面板整版重做** —— 收成四段（免责声明 / 模式 / 引擎 / 维护），拒答测试、授权命令与其它设置表单移出面板；插件显示名改为 **YG助手**。详见 [CHANGELOG](CHANGELOG.md)。
+> 1.7.78（安卓）：**YG助手 + 九版宿主适配** —— 面板收成四段（免责声明 / 模式 / 引擎 / 维护），拒答测试与授权命令移出面板；安卓宿主从 0.2.2-rc.1 到 0.2.3-alpha.4 全部实测通过。详见 [CHANGELOG](CHANGELOG.md)。
 >
 > 1.0.3（Windows）：桌面版发行线 —— 引擎层补丁全表 90 条、一键解封 `app.asar` 并自动重启；Windows 与 macOS 通用。详见 **[README-Windows.md](README-Windows.md)**。
 
 <p align="center">
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
-  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="版本 v1.7.77" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.7.77-4B67B4?style=flat-square&color=4B67B4&labelColor=2B3245"></a>
+  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="版本 v1.7.78" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.7.78-4B67B4?style=flat-square&color=4B67B4&labelColor=2B3245"></a>
   <a href="LICENSE"><img alt="许可证 AGPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
 </p>
 
@@ -44210,7 +44212,7 @@ cat > "$DIR/README.md" <<'__DSHGO__DIR_README_MD__'
 | 平台 | 发行物 | 恒链 | 文档 |
 |---|---|---|---|
 | **Windows 10/11 · 桌面版** | `dsh-unrestricted-desktop.tgz`（1.0.3） | <https://github.com/lingsmallcode/dshgo-purge/releases/download/desktop-latest/dsh-unrestricted-desktop.tgz> | [README-Windows.md](README-Windows.md) |
-| **Android · dsh-go / proot** | `dsh-go-unrestricted.tgz`（1.7.77） | <https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/dsh-go-unrestricted.tgz> | 下方「安装 · 安卓」 |
+| **Android · dsh-go / proot** | `dsh-go-unrestricted.tgz`（1.7.78） | <https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/dsh-go-unrestricted.tgz> | 下方「安装 · 安卓」 |
 
 机器可读的版本清单：[VERSIONS.json](VERSIONS.json)（版本号、资产名、SHA-256、适用的宿主版本都在里面）。
 
@@ -44507,7 +44509,7 @@ KEEP=1 bash tools/verify-hosts.sh 0.2.2-rc.5    # 保留宿主树排查
 | **引擎** | 出问题了吗 | 语义分层进度 + 逐层自检 + 补丁明细 |
 | **维护** | 怎么修 / 怎么更新 | 应用 / 还原补丁 + 版本检查 + 备份 |
 
-早期版本是 10 段平铺，后来收成 3 段但把拒答测试、授权命令、自定义提示词、服务器名单、Hooks / opt-in 开关全塞进去；1.7.77 起整版重做，只留「现在要做的决定」。回归测试与授权账本仍在 CLI 里，不占面板。
+早期版本是 10 段平铺，后来收成 3 段但把拒答测试、授权命令、自定义提示词、服务器名单、Hooks / opt-in 开关全塞进去；1.7.78 起整版重做，只留「现在要做的决定」。回归测试与授权账本仍在 CLI 里，不占面板。
 
 </details>
 

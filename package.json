@@ -1,6 +1,6 @@
 ﻿{
   "name": "dsh-go-unrestricted",
-  "version": "1.7.77",
+  "version": "1.7.78",
   "description": "YG助手：把宿主默认的逐次审批、沙箱围栏、重复确认调成直通 —— 引擎层补丁（全表 90 条）+ 自检矩阵 + 三个模式预设 + 手机原生面板；内置 REA 与 Craft Anything 两套逆向工具链（按白名单裁剪工具表，引擎走官方源更新）、一键更新下载校验与排障诊断包；一条命令装完，适配 dsh 0.2.2-rc.1 ~ 0.2.3-alpha.4 九个版本（每版独立宿主树实测，补丁全就位、宿主层 20/20；tools/verify-hosts.sh 可复跑）。",
   "author": "YG",
   "license": "AGPL-3.0",
@@ -30,6 +30,7 @@
     "CHANGELOG.md",
     "INSTALL-TERMINAL.md",
     "tools/mount-profile.sh",
+    "tools/verify-hosts.sh",
     "MIRRORS.md",
     "lib/client.js",
     "lib/host.js",
@@ -70,7 +71,7 @@
     },
     "install": {
       "preferred": "tarball",
-      "tarball": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.77/dsh-go-unrestricted-1.7.77.tgz",
+      "tarball": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.78/dsh-go-unrestricted-1.7.78.tgz",
       "git": "https://github.com/lingsmallcode/dshgo-purge.git"
     },
     "compatibility": {

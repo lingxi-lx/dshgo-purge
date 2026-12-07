@@ -76,7 +76,7 @@
   "method": "panel",
   "ack": "我确认在合法授权的范围内使用，知悉沙箱已关闭且安全层不再拦截，并自行承担全部后果",
   "note": null,
-  "pluginVersion": "1.7.77",
+  "pluginVersion": "1.7.78",
   "host": "dsh 0.2.2-rc.1",
   "prev": "9f2c…",
   "hash": "a41e…"

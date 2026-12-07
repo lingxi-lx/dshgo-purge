@@ -1,4 +1,30 @@
 # 变更记录
+## 1.0.5 · 桌面（2026-12-08）
+**安装链路重做：不走 npm / pnpm。** 报「终端命令跑完 DSH 打不开」的两台机器，卡的都是 pnpm 那一步写坏 profile 清单。
+
+- 新增 `install-dshgo.ps1`：只用 Windows 自带的 PowerShell 与 `tar.exe`。流程 = 解开 tgz → 复制到 `profiles\<name>\node_modules\dsh-unrestricted-desktop`（旧目录改名 `*.old-<ts>` 留档）→ 在 profile 清单里写两项：`dependencies[<pkg>] = file:vendor/<tgz>`、`dsh.profile.bundles` 追加包名。**不联网、不调 pnpm/npm/dsh CLI、不碰根 `cordis.patch.yml`**。
+- 写前备份 `package.json.bak-install-<ts>`，写后六项回读校验（JSON 合法 / bundles 含包名 / 依赖值一致 / 落地包名 / `lib\index.js`+`lib\host.js`+`cordis.patch.yml` 在位 / patch 里 `name:` 与 `inject: always` 正确），任一不过整体回滚。
+- 开关：`-Tgz` `-Profile` `-DshHome` `-DryRun` `-Repair` `-Uninstall` `-Force`。
+- 「装完打不开」的三种致命现场（实测，宿主侧报错原文）：
+  - profile `package.json` 不是合法 JSON → `Expected double-quoted property name in JSON at position …`
+  - profile `package.json` 带 UTF-8 BOM → `Unexpected token '﻿'`（安装器写前检测并去掉）
+  - profile 自己的 `cordis.patch.yml` YAML 错 → `dsh: failed to parse overlay …: YAMLException: unexpected end of the stream within a flow collection`
+  三者都在宿主启动时无 try/catch 的读路径上，一旦命中 GUI 直接起不来。`-Repair` 用最近的可用 `package.json.bak*` 恢复（坏文件留 `.broken-<ts>`），并清掉「登记着但磁盘上没有」的依赖与 bundle。
+- 反向排除（同样测过）：patch insert 指向未安装的包、以及某个已加载 bundle 缺依赖，都**不致命**（宿主跳过该 bundle 或忽略依赖）。
+- 新增 `install-windows.cmd`（双击即用）；README 换成三线路一行式（GitHub 直链 → `ghproxy.net` → `gh-proxy.com`，每个都验体积 + 包内 `install-dshgo.ps1` 后再装）。
+- 清单对齐：`dsh.compatibility.dsh` 与 `engines.dsh` 统一 `>=0.2.1-rc.2 <0.2.3`，`dshReleases` 补 `0.2.1-rc.2`。
+- tgz `1,289,919` 字节，sha256 `7034a0456600e94b351d785c48ca616670a9941afcbb2865ebc5b5e228353592`。
+
+## 1.0.4 · 桌面（2026-12-08）
+**面板数字与真实状态对齐，按钮不再假死。**
+
+- 口径统一：面板分母与引擎分母同源（此前 `tallyPatches` 只认 `applied`/`already`，而 inspection 词表里没有 `already`，会出现「上面 81/81、下面分组加起来 78」）。
+- 自检不再传空宿主根（`selfCheck(undefined, undefined)` → `selfCheck(resolveAiBase(), home)`）。此前「宿主 0/13 层 · 补丁 0/36 · 有断点」是假象，引擎实际全就位 —— 这正是「只是面板补丁不齐，功能其实在」的来源。
+- 自检认领桌面包名：`pluginRegistered()` 同时认 `dsh-go-unrestricted` 与 `dsh-unrestricted-desktop`（此前桌面用户永远拿到「profile 未登记」）。
+- 授权门不再被吞：`runEngine` 透出 `consent_required` 与可读 `error`；面板给出授权卡片（逐字确认短语）与 `POST /dsh-go/consent` 路由，不再是「失败: 」空错误。
+- 换 asar 没成功时明说「需完全退出 DSH（含托盘）后重开，再点一次应用」；`restart_required` 时弹重启提示。
+- 「应用」按钮不再因为 `/dsh-go/override` 一次失败就永久置灰。
+- `dshReleases` 补 `0.2.1-rc.2`，`dsh.compatibility.dsh` 改 `>=0.2.1-rc.2 <0.2.3`。
 ## 1.7.78（2026-12-08）
 **面板整版重做 + 改名 YG助手。** 仓库名、文件名、npm 包名（`dsh-go-unrestricted`）与恒链都不动。
 

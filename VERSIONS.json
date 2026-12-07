@@ -1,36 +1,42 @@
 {
   "schema": 1,
   "repo": "lingsmallcode/dshgo-purge",
-  "updated": "2026-12-07",
+  "updated": "2026-12-08",
   "android": {
     "line": "1.7.x",
-    "version": "1.7.77",
-    "released": "2026-12-06",
+    "version": "1.7.78",
+    "released": "2026-12-08",
     "channel": "stable",
-    "release_tag": "v1.7.77",
+    "release_tag": "v1.7.78",
     "asset": "dsh-go-unrestricted.tgz",
     "url": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/dsh-go-unrestricted.tgz",
-    "versioned_url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.77/dsh-go-unrestricted-1.7.77.tgz",
+    "versioned_url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.78/dsh-go-unrestricted-1.7.78.tgz",
     "installer": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh",
-    "size": 1413284,
-    "sha256": "d85b8d42941b67cd3476833afc28297c88b4570d59af49187db1dd28aee0ac95",
+    "size": 1801435,
+    "sha256": "c5a6b3b1119df48b851deb880bb187834de0449fc3d01fec1483ca69bbb1afa2",
     "packages": 1,
     "platforms": [
       "Android (dsh-go / proot)"
     ],
     "host": {
       "min": "DSH 0.2.2-rc.1",
-      "max": "DSH 0.2.2-rc.3",
+      "max": "DSH 0.2.3-alpha.4",
       "verified": [
         "0.2.2-rc.1",
         "0.2.2-rc.2",
-        "0.2.2-rc.3"
+        "0.2.2-rc.3",
+        "0.2.2-rc.4",
+        "0.2.2-rc.5",
+        "0.2.3-alpha.1",
+        "0.2.3-alpha.2",
+        "0.2.3-alpha.3",
+        "0.2.3-alpha.4"
       ]
     },
     "docs": "README.md",
     "notes": "releases/latest 指向这条版本线",
-    "installer_sha256": "4aece61eceae3002304e8e5ca815d783356218797302638158332f8f2086cd75",
-    "built_at": "2026-12-07T06:20:10Z",
+    "installer_sha256": "35d3f8f1f5f8d59d8baa104e4a0b7894d88cdf7fc825768df5b2b4ba20643bfb",
+    "built_at": "2026-12-08T00:20:00Z",
     "legal_skill": "skills-public/cn-criminal-law（SKILL.md）+ LEGAL-CN.md；提示词层常开"
   },
   "desktop": {

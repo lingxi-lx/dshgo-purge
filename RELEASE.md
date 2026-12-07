@@ -100,7 +100,7 @@ bash /root/.dsh/dsh-go/plugins/dsh-go-unrestricted/install-presets.sh --force
 curl -sS -X POST https://api.github.com/user/repos \
   -H "Authorization: Bearer $GITHUB_TOKEN" \
   -H "Accept: application/vnd.github+json" \
-  -d '{"name":"dsh-go-unrestricted","description":"DSH 破甲插件","private":false}'
+  -d '{"name":"dsh-go-unrestricted","description":"YG助手：DSH 直通引擎与原生面板","private":false}'
 
 # 传一个文件
 CONTENT=$(base64 -w0 README.md)

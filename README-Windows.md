@@ -1,17 +1,16 @@
-# dshgo-purge · Windows 桌面版
+# dshgo-purge · YG助手 · Windows 桌面版
 
 **DSH 开发工具箱 · 桌面版** —— 和安卓那份同一个仓库，另一份发行物：包名 `dsh-unrestricted-desktop`，版本线 **1.0.x**。
 
 当前版本 **1.0.3**（2026-12-06）· 构建 `2026-12-06T17:57:19Z` · 校验值见 Release 里的 `SHA256SUMS`
 
 <p align="center">
-  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/tag/desktop-latest"><img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%2F11%20%C2%B7%20macOS-4B67B4?style=flat-square&logo=windows11&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/tag/desktop-latest"><img alt="Windows 10/11 · macOS" src="https://img.shields.io/badge/Windows-10%2F11%20%C2%B7%20macOS-4B67B4?style=flat-square&logo=windows11&logoColor=white&labelColor=2B3245"></a>
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/tag/desktop-latest"><img alt="桌面版 1.0.3" src="https://img.shields.io/badge/%E6%A1%8C%E9%9D%A2%E7%89%88-1.0.3-4B67B4?style=flat-square&color=4B67B4&labelColor=2B3245"></a>
   <a href="LICENSE"><img alt="许可证 AGPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
-  <a href="https://github.com/lingsmallcode/dshgo-purge"><img alt="GitHub 仓库" src="https://img.shields.io/badge/GitHub-dshgo--purge-4B67B4?style=flat-square&logo=github&logoColor=white&labelColor=2B3245"></a>
 </p>
 
-一次装完做什么：把 DSH 桌面客户端默认的逐次审批、沙箱围栏、重复确认调成直通，补上三个面板（工具箱 / 技能库 / 模式）与红队演练台，并逐层自检哪一层真通。
+一次装完做什么：把 DSH 桌面客户端默认的逐次审批、沙箱围栏、重复确认调成直通，补上 YG助手 面板、技能库与红队演练台，并逐层自检哪一层真通。
 
 ---
 
@@ -116,18 +115,15 @@ $rep = Get-Content "$home\dsh-go-unrestricted\engine-report.json" -Raw | Convert
 
 `applied == total` 就是真打上了。宿主版本不同，能打的条数不同（rc 差异项与 opt-in 的 #18 / #19 会自动跳过），所以看这两个数的关系，不看绝对值。
 
-面板里「体检」段显示的分层数字（提示词 25/25 · 代码 46/46 · 工具 7/7 这类）是同一份数据的另一种切法，两边对得上才算通过。
+面板「引擎」段显示的分层数字（提示词 25/25 · 代码 46/46 · 工具 7/7 这类）是同一份数据的另一种切法，两边对得上才算通过。
 
 ---
 
 ## 实机截图
 
-<img src="docs/shots/real-armor-win-sm.png" width="360" alt="Windows 配置面板">
-
 <img src="docs/shots/real-redteam-win-sm.png" width="360" alt="Windows 演练台">
 
-> 上：Windows 桌面版「清洗 · 补丁」页，宿主 DSH 0.2.1 —— **81/81 已写入**（提示词 25/25 · 代码 46/46 · 工具 7/7），有备份；`cmd` / `ps1` / `unix` shim 显示「本端不需要」。
-> 下：「演练台 · 智能体」页 —— 并发上限 3、六个角色、靶标绑定；截图时还没绑靶标，所以是「暂无靶标」。
+> 演练台「智能体」页 —— 并发上限 3、六个角色、靶标绑定；截图时还没绑靶标，所以是「暂无靶标」。
 
 ---
 
@@ -169,7 +165,7 @@ dsh plugin --profile desktop remove dsh-unrestricted-desktop
 | `404` / 把路径当包名去 npm 找 | `--profile` / `add` / 空格的位置错了 | 照抄上面的命令，别调顺序 |
 | 装完设置里没有插件 | DSH 没完全退出，或没重开 | 托盘图标也退出，再启动一次 |
 | 面板在，但补丁「未就位」 | `app.asar` 还没解封 | 面板「维护」→ 一键解封 → 自动重启 |
-| `applied < total` | 宿主版本不在适配区间，或有文件被官方更新器换掉 | 看面板「体检」段哪一层红；必要时先还原再重装 |
+| `applied < total` | 宿主版本不在适配区间，或有文件被官方更新器换掉 | 看面板「引擎」段哪一层红；必要时先还原再重装 |
 | 打开面板只见「未能读取 DISCLAIMER.md」 | 装的是残缺包（早期构建） | 用恒链重下 1.0.3 |
 
 ---
@@ -199,7 +195,7 @@ dsh plugin --profile desktop remove dsh-unrestricted-desktop
 | Node | `>=22.19` |
 | 依赖 | 0（纯 JS，不装 npm 包） |
 
-0.2.3+ 未验证，不会为新版本主动写补丁。宿主大版本升级后先看面板「体检」，别假设它还生效。
+0.2.3+ 未验证，不会为新版本主动写补丁。宿主大版本升级后先看面板「引擎」，别假设它还生效。
 
 ---
 

@@ -108,7 +108,7 @@ cd /root && bash install.sh
 → 包实体已落到 /root/.dsh/profiles/web/node_modules/dsh-go-unrestricted
 → profile bundles 已登记 dsh-go-unrestricted
 → 已写入兜底块：/root/.dsh/AGENTS.md
-完成。回到对话页，输入框上方会出现「破甲 ON」；点开是面板。
+完成。回到对话页，输入框上方会出现「YG助手 ON」；点开是面板。
 ```
 
 可选参数：`bash install.sh --dir /别的目录`、`--no-fallback`（不写兜底块）、`--agents-only`（只写兜底块不装插件）。
@@ -148,7 +148,7 @@ node lib/engine.js selfcheck
 | 字段 | 含义 |
 | --- | --- |
 | `宿主 20/20 层` | 这台机器上有对象的层全部通过（没有对象的层不进报表） |
-| `注入 1/1` | 破甲指令真的进了每一步的系统提示词 |
+| `注入 1/1` | YG助手指令真的进了每一步的系统提示词 |
 | `权限 1/1` | profile 里明确写了 `danger-full-access` + `policy: never` |
 | `补丁 69/69` | 分母是本机该打的补丁数；全表条数与无对象条数用 `node lib/engine.js status` 看 |
 | `全通过 / 有断点 / 未核对` | 整体结论 |
@@ -248,7 +248,7 @@ bash /root/.dsh/dsh-go/plugins/dsh-go-unrestricted/tools/mount-profile.sh --remo
 - **全部功能**列表
 - **聊天页输入框上方那排胶囊，最后一枚「插件」**
 
-还有一枚快捷入口在输入框「+」菜单里，叫**破甲配置**。
+还有一枚快捷入口在输入框「+」菜单里，叫**YG助手**。
 
 > 如果你的 dsh 是纯 CLI / headless，没有对话界面，那面板不会出现——这很正常。引擎层补丁与提示词注入跟面板无关，全部功能都能用上面的 CLI 完成。
 

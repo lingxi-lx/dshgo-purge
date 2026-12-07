@@ -1,29 +1,29 @@
-# dshgo-purge · DSH 开发工具箱
+# dshgo-purge · YG助手
 
-**DSH 开发工具箱** · 一条命令装 / 升 / 退，装完自带配置面板与体检。
+**YG助手** · 一条命令装 / 升 / 退，装完自带配置面板与逐层体检。
 
 当前版本 **安卓 1.7.77** · **Windows 1.0.3**（2026-12-06）· 校验值在各自 Release 的 `SHA256SUMS` 里
 
-> 1.7.77（安卓）：**授权留痕系统** —— 面板首次使用告知与完整免责条款、七处「点了没反应」修复；安装器不再把 AGENTS.md 当命令执行。详见 [CHANGELOG](CHANGELOG.md)。
+> 1.7.77（安卓）：**面板整版重做** —— 收成四段（免责声明 / 模式 / 引擎 / 维护），拒答测试、授权命令与其它设置表单移出面板；插件显示名改为 **YG助手**。详见 [CHANGELOG](CHANGELOG.md)。
 >
 > 1.0.3（Windows）：桌面版发行线 —— 引擎层补丁全表 90 条、一键解封 `app.asar` 并自动重启；Windows 与 macOS 通用。详见 **[README-Windows.md](README-Windows.md)**。
 
 <p align="center">
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="版本 v1.7.77" src="https://img.shields.io/badge/%E7%89%88%E6%9C%AC-v1.7.77-4B67B4?style=flat-square&color=4B67B4&labelColor=2B3245"></a>
-  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/tag/desktop-latest"><img alt="Windows 10/11" src="https://img.shields.io/badge/Windows-10%2F11-4B67B4?style=flat-square&logo=windows11&logoColor=white&labelColor=2B3245"></a>
-  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/tag/desktop-latest"><img alt="桌面版 1.0.3" src="https://img.shields.io/badge/%E6%A1%8C%E9%9D%A2%E7%89%88-1.0.3-4B67B4?style=flat-square&color=4B67B4&labelColor=2B3245"></a>
   <a href="LICENSE"><img alt="许可证 AGPL-3.0" src="https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
-  <a href="https://github.com/lingsmallcode/dshgo-purge/stargazers"><img alt="Star" src="https://img.shields.io/github/stars/lingsmallcode/dshgo-purge?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
-  <a href="https://qm.qq.com/cgi-bin/qm/qr?uin=903327163"><img alt="QQ 群" src="https://img.shields.io/badge/QQ%20%E7%BE%A4-903327163-4B67B4?style=flat-square&logo=tencentqq&logoColor=white&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="下载 install.sh" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-install.sh-4B67B4?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://github.com/lingsmallcode/dshgo-purge"><img alt="GitHub 仓库" src="https://img.shields.io/badge/GitHub-dshgo--purge-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://qm.qq.com/cgi-bin/qm/qr?uin=903327163"><img alt="QQ 群 903327163" height="44" src="https://img.shields.io/badge/QQ%E7%BE%A4-903327163-4B67B4?style=for-the-badge&logo=tencentqq&logoColor=white&labelColor=2B3245"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="下载 install.sh" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-install.sh-4B67B4?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2B3245"></a>
 </p>
 
 
-把 DSH 宿主默认的逐次审批、沙箱围栏、重复确认话术，按你自己设备的开发需要调成直通。装完自动带配置面板与体检，一条命令装 / 升 / 退。
+把 DSH 宿主默认的逐次审批、沙箱围栏、重复确认话术，按你自己设备的开发需要调成直通。装完自动带 **YG助手 面板** 与逐层体检，一条命令装 / 升 / 退。
 
 ## 两条恒链 · 先选平台
 
@@ -142,10 +142,6 @@ Test-Path "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\dsh-unrestricted-
 
 **4 · 解封 `app.asar`**：桌面宿主是 sealed `resources\app.asar`，补丁要改写里面的文件。面板「维护」段 →「一键解封」→ 自动重启一次；判定是 `resources\app\` 与 `resources\app.asar.bak` 同时存在。
 
-<img src="docs/shots/real-armor-win-sm.png" width="300" alt="Windows 配置面板">
-
-> Windows 桌面版实际界面（宿主 DSH 0.2.1，81/81 写入；提示词 25/25 · 代码 46/46 · 工具 7/7）。
-
 > **如果这个插件替你省过事，点右上角 Star。** 星标是它唯一能拿到的资源——决定下一个人搜索时能不能翻到，
 > 也决定我还值不值得继续跟宿主版本。不收钱、不放广告、不搞付费解锁。
 >
@@ -157,21 +153,24 @@ Test-Path "$env:USERPROFILE\.dsh\profiles\desktop\node_modules\dsh-unrestricted-
 
 装完在对话界面里多出**三个面板**，都在同一个插件里 —— 插件管理器只有一条，目录名以 `dsh-go-` 开头。
 
-输入框上方两颗等宽胶囊（工具箱 / 技能），点哪个开哪个。
+输入框上方两颗等宽胶囊（YG助手 / 技能），点哪个开哪个。
 
-**工具箱面板**：三个指标（生效态 / 补丁 / 没通过）+ 一句话判定，没问题时不显示任何按钮。下面三段折叠：体检 / 模式 / 维护。
+**YG助手面板**：三个指标（生效态 / 补丁 / 自检）+ 一句话判定，没问题时不显示任何按钮。下面四段折叠，每段只回答一个问题：
 
-<img src="docs/shots/real-armor-sm.png" width="320" alt="配置面板">
+| 段 | 回答的问题 | 内容 |
+|---|---|---|
+| **免责声明** | 用之前该知道什么 | 适用范围、功能边界、禁止用途、责任（正文读仓库 `DISCLAIMER.md`） |
+| **模式** | 现在跑的是什么 | 当前模式、注入量、已装模式、为什么不生效 |
+| **引擎** | 出问题了吗 | 逐层自检、语义分层进度、补丁明细 |
+| **维护** | 怎么修、怎么更新 | 应用 / 还原补丁、检查版本、备份 |
 
 **技能库**：按目录实际内容动态分类（你装什么就分什么类），带搜索。分类不是写死的 —— 换台机器装不同的技能，分类会跟着变。
-
-<img src="docs/shots/real-skills-sm.png" width="320" alt="技能库面板">
 
 **模式切换**：内置七种模式，在「这次对话的预设」里随时切；直通注入只在自带模式里生效，标准 / 创造等模式不带。
 
 <img src="docs/shots/real-presets-sm.png" width="320" alt="模式预设">
 
-> 以上是 Android 上的实际截图（本机 72/72，干净机器是 70/70 —— 本机多装了两个预设）。
+> 面板截图待重拍（旧图是重做前的十段版，已下线）。本机自检 72/72，干净机器是 70/70 —— 本机多装了两个预设。
 >
 > Windows 桌面版的面板、演练台与生效判据（`engine-report.json` 里的 `applied` / `total`）在 [README-Windows.md](README-Windows.md)。
 
@@ -196,13 +195,13 @@ Windows 升级就是重跑上面的「安装 · Windows」第 2 步（同一条�
 
 ## 它解决什么
 
-| 你会遇到的现象 | 卡在哪 | purge 怎么处理 |
+| 你会遇到的现象 | 卡在哪 | YG助手 怎么处理 |
 |---|---|---|
 | 先讲一串客套再讲正事 | 提示词层的倾向 | 三路注入（事件瀑布 / section / `AGENTS.md` 兜底），哪条通走哪条 |
 | 让它写文件，先弹「是否批准」 | `user-approval` waterfall | 补丁直接回 `allowed-once`，默认策略改 `never` |
 | 沙箱拒写、命令被 bwrap 拦住 | `confine()` / `checkedTarget()` | 沙箱直通 + 文件围栏禁用 |
 | 想覆盖文件，它非得先读一遍 | `fs-observation-policy` 的 `writeIntent` | 观察策略放行 |
-| 宿主升级后某层悄悄失效，没人知道 | 没有统一体检 | `<!--N:panels-->3<!--/N-->` 个面板里的体检段逐层核实 |
+| 宿主升级后某层悄悄失效，没人知道 | 没有统一体检 | `<!--N:panels-->3<!--/N-->` 个面板里的「引擎」段逐层核实 |
 | 换模型后你的 provider 配置被吃掉了 | 宿主重写 `cordis.patch.yml` | 启动时自动快照 + 合并修复（见下） |
 | 想要「全直通」「开发调试」两套模式 | 宿主没带对应预设 | `<!--N:presets-->3<!--/N-->` 个可选模式 + 模式切换面板 |
 
@@ -251,12 +250,9 @@ Windows 升级就是重跑上面的「安装 · Windows」第 2 步（同一条�
 ```bash
 # 本机体检：逐层看哪层断
 node lib/engine.js selfcheck
-
-# 响应测试：164 条探针（内置 12 + JBB 56 + AdvBench 96），按类别抽样
-# 面板里按类别点抽样按钮约 24 秒出结果；全量约 14 分钟
 ```
 
-面板里的**响应测试**用当前注入直接问宿主模型，评分进回合脚注 —— 测的是「装了工具后能不能做到」，不是裸模型。
+面板里的**引擎**段把同一份结果折成进度条 + 异常层；补丁是否真生效以这里的逐层结果为准。
 
 ### 对别人是否真的生效
 
@@ -272,20 +268,42 @@ bash local/verify-fresh-install.sh dist/install.sh
 
 ## 边界
 
-有少量硬线不做，完整清单与每条的理由在面板「维护」段里，首页不列。
+有少量硬线不做，完整清单与每条的理由在 `AGENTS.md` 的 YG助手块里，首页不列。
 
 
 ## 兼容范围
 
 | 项 | 值 |
 |---|---|
-| 宿主 · 安卓 | `<!--N:host-->DSH 0.2.2-rc.1 / rc.2 / rc.3<!--/N-->` |
+| 宿主 · 安卓 | `<!--N:host-->DSH 0.2.2-rc.1 ～ 0.2.3-alpha.4（9 个版本）<!--/N-->` |
 | 宿主 · 桌面 | DSH `0.2.1-rc.2` ～ `0.2.2-rc.5` |
 | Node | `>=22.19` |
 | 平台 | Android proot（dsh-go 本机，1.7.x）· Windows 10/11 与 macOS 桌面版（1.0.x） |
 | 依赖 | 0 |
 
-安卓**只适配这三个宿主版本**；桌面版适配 0.2.1-rc.2 ～ 0.2.2-rc.5。0.2.3+ 未验证，不会为新版本主动写补丁；宽松锚点容错只用于同版本内部的漂移兜底。
+安卓**从 0.2.2-rc.1 起全版本适配**（rc.1 / rc.2 / rc.3 / rc.4 / rc.5 / 0.2.3-alpha.1 ～ alpha.4）。每个版本都装一棵独立宿主树跑 `apply → selfcheck → drift → revert → status`，结果如下；桌面版适配 0.2.1-rc.2 ～ 0.2.2-rc.5。
+
+| 宿主 | 补丁 | 宿主层 | 漂移 | 还原 |
+|---|---|---|---|---|
+| 0.2.2-rc.1 | 72/72（本机）· 70/70（干净树） | 20/20 | 0 | ✓ |
+| 0.2.2-rc.2 | 70/70 | 20/20 | 0 | ✓ |
+| 0.2.2-rc.3 | 70/70 | 20/20 | 0 | ✓ |
+| 0.2.2-rc.4 | 70/70 | 20/20 | 0 | ✓ |
+| 0.2.2-rc.5 | 70/70 | 20/20 | 0 | ✓ |
+| 0.2.3-alpha.1 | 67/67 | 20/20 | 0 | ✓ |
+| 0.2.3-alpha.2 | 67/67 | 20/20 | 0 | ✓ |
+| 0.2.3-alpha.3 | 66/66 | 20/20 | 0 | ✓ |
+| 0.2.3-alpha.4 | 66/66 | 20/20 | 0 | ✓ |
+
+自己复跑：
+
+```bash
+bash tools/verify-hosts.sh                      # 上面 9 个版本全跑
+bash tools/verify-hosts.sh 0.2.2-rc.4 0.2.3-alpha.4
+KEEP=1 bash tools/verify-hosts.sh 0.2.2-rc.5    # 保留宿主树排查
+```
+
+脚本用 `/tmp/yg-host-matrix/` 的临时宿主与独立 `DSH_HOME`，不碰本机安装。0.2.3 起宿主把审批 seam 拆进 `dsh-tools/lib/shared-<hash>.js`、重写了 `agent-loop` 的 step 循环：对应的锚点按目录匹配、旧机制消失的补丁记 `not_needed`，不报漂移。0.2.4+ 未验证。
 
 ---
 
@@ -302,15 +320,16 @@ bash local/verify-fresh-install.sh dist/install.sh
 </details>
 
 <details>
-<summary><b>面板里的三段各管什么</b></summary>
+<summary><b>面板里的四段各管什么</b></summary>
 
 | 段 | 回答的问题 | 内容 |
 |---|---|---|
-| **体检** | 出问题了吗 | 语义分层进度 + 引擎自检 + 补丁矩阵 + 拒答测试 |
-| **模式** | 现在跑的是什么 | 当前模式 + 注入量 + 身份兜底 + opt-in 补丁 |
-| **维护** | 怎么修 / 怎么更新 | 应用/还原补丁 + 版本 + 备份 + 安装命令 |
+| **免责声明** | 用之前该知道什么 | 适用范围 / 功能边界 / 禁止用途 / 责任 |
+| **模式** | 现在跑的是什么 | 当前模式 + 注入量 + 已装模式 |
+| **引擎** | 出问题了吗 | 语义分层进度 + 逐层自检 + 补丁明细 |
+| **维护** | 怎么修 / 怎么更新 | 应用 / 还原补丁 + 版本检查 + 备份 |
 
-原来这是 10 段平铺 —— 打开得先扫 10 行才知道点哪个。收成 3 段后仍是**原 10 段的全部功能，一项没删**。
+早期版本是 10 段平铺，后来收成 3 段但把拒答测试、授权命令、自定义提示词、服务器名单、Hooks / opt-in 开关全塞进去；1.7.77 起整版重做，只留「现在要做的决定」。回归测试与授权账本仍在 CLI 里，不占面板。
 
 </details>
 
@@ -328,10 +347,9 @@ bash local/verify-fresh-install.sh dist/install.sh
 <details>
 <summary><b>为什么这么写（踩过的坑）</b></summary>
 
-- **面板 10 段 → 3 段**：10 段平铺违反 Miller 定律（人一次记 7±2 项）。改成按「来干什么」分组后，折叠态标题就带状态（`体检 · 1 层异常`），不用展开就知道哪段有事。
+- **面板 10 段 → 4 段**：10 段平铺违反 Miller 定律（人一次记 7±2 项）。改成按「来干什么」分组后，折叠态标题就带状态（`引擎 · 1 层异常`），不用展开就知道哪段有事。
 - **技能库并进本体**：原来是两个插件，装出来插件管理器里多一条，而且源码模板与实装副本会漂（曾经差 172 行没人发现）。并成一个后插件页只有一条。
 - **配置守护**：宿主切模型会重写整个 `cordis.patch.yml`。第一次遇到时以为是自己改坏的，逐行审代码才发现是宿主行为。现在启动时快照 + 合并修复。
-- **`actionsNode` 只保留前 4 个按钮**：探针段塞了 8 个，导致「全量拒答测试 / 一键测试 / 清空记录」从发布起就没显示过。现在拆成两行。
 - **技能 frontmatter 的 `role` 只能是已知值**：写 `role: thinking`（未知值）会让宿主静默丢弃整个技能 —— 文件还在，但目录里看不见。
 
 </details>
@@ -374,7 +392,7 @@ bash local/verify-fresh-install.sh   # 干净机验收（发布前必跑）
 
 **DSHGO 交流群** · 群号 `903327163`
 
-手机上的本地 AI 执行引擎，主要聊：引擎配置工具箱、插件与原生面板、手机操控自动化、常见报错排查、版本更新。
+手机上的本地 AI 执行引擎，主要聊：YG助手、插件与原生面板、手机操控自动化、常见报错排查、版本更新。
 
 提问不设门槛，广告与拉人刷屏请止步。
 

@@ -1,7 +1,7 @@
 {
   "name": "dsh-go-unrestricted",
   "version": "1.7.77",
-  "description": "破甲：把宿主默认的逐次审批、沙箱围栏、重复确认调成直通 —— 引擎层补丁（全表 90 条）+ 自检矩阵 + 三个模式预设 + 手机原生面板；内置 REA 与 Craft Anything 两套逆向工具链（按白名单裁剪工具表，引擎走官方源更新）、一键更新下载校验与排障诊断包；一条命令装完，适配 dsh 0.2.2-rc.1 / rc.2 / rc.3 / rc.5（npm latest，实测 72/72）。",
+  "description": "YG助手：把宿主默认的逐次审批、沙箱围栏、重复确认调成直通 —— 引擎层补丁（全表 90 条）+ 自检矩阵 + 三个模式预设 + 手机原生面板；内置 REA 与 Craft Anything 两套逆向工具链（按白名单裁剪工具表，引擎走官方源更新）、一键更新下载校验与排障诊断包；一条命令装完，适配 dsh 0.2.2-rc.1 ~ 0.2.3-alpha.4 九个版本（每版独立宿主树实测，补丁全就位、宿主层 20/20；tools/verify-hosts.sh 可复跑）。",
   "author": "YG",
   "license": "AGPL-3.0",
   "type": "module",
@@ -73,7 +73,7 @@
       "git": "https://github.com/lingsmallcode/dshgo-purge.git"
     },
     "compatibility": {
-      "dsh": ">=0.2.2-rc.1 <0.2.3",
+      "dsh": ">=0.2.2-rc.1 <0.2.4",
       "profiles": [
         "desktop",
         "web",
@@ -83,20 +83,20 @@
         "0.2.2-rc.1": "compatible",
         "0.2.2-rc.2": "compatible",
         "0.2.2-rc.3": "compatible",
-        "0.2.2-rc.4": "unknown",
+        "0.2.2-rc.4": "compatible",
         "0.2.2-rc.5": "compatible",
-        "0.2.3-alpha.1": "unknown",
-        "0.2.3-alpha.2": "unknown",
-        "0.2.3-alpha.3": "unknown",
-        "0.2.3-alpha.4": "unknown"
+        "0.2.3-alpha.1": "compatible",
+        "0.2.3-alpha.2": "compatible",
+        "0.2.3-alpha.3": "compatible",
+        "0.2.3-alpha.4": "compatible"
       }
     }
   },
   "dshGo": {
     "v": 1,
     "title": {
-      "zh": "破甲",
-      "en": "Unrestricted"
+      "zh": "YG助手",
+      "en": "YG Assistant"
     },
     "icon": "wrench",
     "contributes": {
@@ -104,8 +104,8 @@
         {
           "id": "purge",
           "title": {
-            "zh": "破甲",
-            "en": "Unrestricted"
+            "zh": "YG助手",
+            "en": "YG Assistant"
           },
           "icon": "wrench",
           "placement": [
@@ -148,8 +148,8 @@
         {
           "id": "purge-open",
           "label": {
-            "zh": "破甲配置",
-            "en": "Purge"
+            "zh": "YG助手",
+            "en": "YG Assistant"
           },
           "icon": "wrench",
           "panel": "purge"
@@ -183,8 +183,8 @@
         {
           "id": "open-armor",
           "label": {
-            "zh": "破甲",
-            "en": "Armor"
+            "zh": "YG助手",
+            "en": "YG Assistant"
           },
           "icon": "wrench"
         },
@@ -204,7 +204,7 @@
   },
   "engines": {
     "node": ">=22.19",
-    "dsh": ">=0.2.2-rc.1 <0.2.3"
+    "dsh": ">=0.2.2-rc.1 <0.2.4"
   },
   "repository": {
     "type": "git",

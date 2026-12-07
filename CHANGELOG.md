@@ -1,4 +1,46 @@
 # 变更记录
+## 未发布（2026-12-07）
+**面板整版重做 + 改名 YG助手。** 仓库名、文件名、npm 包名（`dsh-go-unrestricted`）与恒链都不动。
+
+### 面板：四段，只留「现在要做的决定」
+- 旧面板把体检 / 拒答测试 / 授权 / 模式 / 维护全塞在一起，顶部三个指标之外还有大量设置表单。
+  现在收成四段：**免责声明 · 模式 · 引擎 · 维护**。
+- **拒答测试整段移除**：探针列表、抽样按钮、全量测试、评分脚注全部不再出现在面板与回合脚注里。
+  探针后端（`lib/probes.js` / `probe-state.js` / `assets/probes-*.json`）保留给 CLI 回归。
+- **授权命令整段移除**：不再显示 `consent-cli grant`、复制授权命令、查看授权状态、撤回授权。
+  面板上给的是免责声明正文（直接读仓库 `DISCLAIMER.md`），不再要求手动确认短语。
+- 移除的其它界面：首次使用确认段、自定义提示词 / 恢复内置、服务器名单、Hooks 放行开关、
+  #18 / #19 opt-in 开关、复制下载命令 / 复制排障命令 / 复制报告 / 还原快照 / 重新扫描、
+  新手三步与两条安装命令长文。
+- 引擎段：逐层自检 + 语义分层进度 + 可折叠补丁明细；维护段：应用 / 还原 / 检查更新 + 版本与备份。
+- 视图体积从约 20 KB 降到约 6 KB，节点数从近百降到 40 以下。
+
+### 安卓宿主：0.2.2-rc.1 起全版本适配
+- 新增 `tools/verify-hosts.sh`：给每个 dsh 版本各装一棵独立宿主树，跑
+  `status → apply → selfcheck → drift → revert → status`，报告落在 `/tmp/yg-host-matrix/`。
+- 0.2.2-rc.4 补测通过（此前标 unknown）；rc.1 ～ rc.5 每版 70/70 补丁、宿主层 20/20、漂移 0、还原干净。
+- 0.2.3-alpha.1 ～ alpha.4 新增适配：
+  - `#40` 增加新锚点（assemble 先算 presentation、completeSection 单独套用的写法）。
+  - `#72` 增加新锚点（`historySystem = [historySystem, text].filter(Boolean).join("\n\n")`）。
+  - `#13` 增加新锚点（`unsupported sandbox escalation from "a" to "b"` + 错误码）。
+  - `dsh-tools` 新增 `dsh-tools-ask-seam` 文件键：审批 seam 从 `pipeline.js` 移到
+    `lib/shared-<hash>.js`，按目录匹配而不是写死哈希；`#62` 挂到这个键上。
+  - `#55` / `#87` / `#88`：0.2.3 删掉 `inHistory`、重写 `step()` 的挂载逻辑，锚点消失即
+    该版本不需要，标记 `settleWhenAbsent`，记 `not_needed` 而不是漂移。
+  - 结果：alpha.1 / alpha.2 = 67/67，alpha.3 / alpha.4 = 66/66，宿主层均 20/20。
+- `QUALIFIED_HOST_VERSIONS` 与 `package.json` 兼容表同步到 9 个版本；`engines.dsh` 放宽到 `<0.2.4`。
+- `engine.js drift` 修掉「文件键是字符串时按字符遍历」的显示 bug；`apply` 现在把失败行的
+  `detail` 一并打印出来。
+
+### README
+- 顶部徽章墙从 9 枚收到 5 枚：Android / 版本 / 许可证 + 放大的 QQ 群 + 下载。
+- 兼容范围补上九个宿主的实测矩阵与复跑命令；旧的破甲面板截图从 README 撤下。
+
+### 改名
+- 插件显示名、面板标题、输入框胶囊、设置页标题、`page.title`、工具描述、回合脚注统一为 **YG助手**。
+- README.md（安卓）与 README-Windows.md 改名为 YG助手并同步新面板结构；GitHub 仓库描述同步。
+- 注入文本里的自称同步为「YG助手已启用」。
+
 ## 1.7.77（2026-12-06）
 吸收三份外来破甲的可用部分，补丁数不变（90 条 / 本机 72 条可打），自检基线仍 20/20 · 72/72。
 

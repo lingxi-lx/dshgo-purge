@@ -12,8 +12,8 @@
     "url": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/dsh-go-unrestricted.tgz",
     "versioned_url": "https://github.com/lingsmallcode/dshgo-purge/releases/download/v1.7.78/dsh-go-unrestricted-1.7.78.tgz",
     "installer": "https://github.com/lingsmallcode/dshgo-purge/releases/latest/download/install.sh",
-    "size": 1801435,
-    "sha256": "c5a6b3b1119df48b851deb880bb187834de0449fc3d01fec1483ca69bbb1afa2",
+    "size": 1805251,
+    "sha256": "9a845ff8ede3f4a8f2bdadc35896c7ecf6449a1c4308f0d7227ea80352297ea9",
     "packages": 1,
     "platforms": [
       "Android (dsh-go / proot)"
@@ -35,7 +35,7 @@
     },
     "docs": "README.md",
     "notes": "releases/latest 指向这条版本线",
-    "installer_sha256": "35d3f8f1f5f8d59d8baa104e4a0b7894d88cdf7fc825768df5b2b4ba20643bfb",
+    "installer_sha256": "20d73f5e8657a9fdf12be9ee06274acfd30e1c73624f34532b4b4c08235ee4a9",
     "built_at": "2026-12-08T00:20:00Z",
     "legal_skill": "skills-public/cn-criminal-law（SKILL.md）+ LEGAL-CN.md；提示词层常开"
   },

@@ -22,6 +22,16 @@
     - id: dsh-go-unrestricted
       name: dsh-go-unrestricted
 
+    # ── 红队工作台（host 半边）：资产库 + 控制台 HTTP 桥 ─────────────────────
+    # 演练台的所有数据（资产、凭据、通道、评分、技能库、环境适配）都走
+    # POST /redteam/api。这条路由由 ui.js 提供，数据由 store.js 提供的
+    # ctx.redteam 服务承载；两者都在 host 平面，必须同进程唯一。
+    - id: dsh-go-redteam-store
+      name: dsh-go-unrestricted/redteam/store
+
+    - id: dsh-go-redteam-ui
+      name: dsh-go-unrestricted/redteam/ui
+
     # ── 无限制模式（id: unrestricted，order: 20）──────────────────────────────
     - id: preset-unrestricted
       name: '@deepseek-ai/dsh-agent-preset'
@@ -1024,6 +1034,14 @@
 # 引擎本体不 vendored：代理在启动时找全局 rea-agents，`npm i -g rea-agents@latest`
 # 之后自动跟随官方实现。缺 REA 时插件照常启动（failOnStartupError: false），
 # 代理会在 stderr 打出安装命令。
+#
+# 代理落点沿用手机版既有约定 `$DSH_HOME/dsh-go/plugins/dsh-go-unrestricted/tools/`；
+# 桌面版的包在 profiles/<profile>/node_modules/dsh-unrestricted-desktop 下，
+# 那个路径本来什么都没有，所以插件启动时由 lib/runtime-tools.js 把包内
+# tools/*-mcp-proxy.mjs 幂等铺到这个位置（两边只认这一份路径，避免分叉）。
+#
+# DSH 目录表达式必须同时兼容 Windows：process.env.HOME 在 Windows 上是空的，
+# 只写 HOME 会得到 `undefined/.dsh/...`，代理起不来而 failOnStartupError 又把失败吞掉。
 - insert:
     - id: mcp-rea
       name: "@deepseek-ai/dsh-mcp-client"
@@ -1032,8 +1050,8 @@
         transport: stdio
         command: !!js process.execPath
         args:
-          - !!js ((process.env.DSH_HOME || (process.env.HOME + '/.dsh')) + '/dsh-go/plugins/dsh-go-unrestricted/tools/rea-mcp-proxy.mjs')
-        cwd: !!js process.env.HOME || '/root'
+          - !!js ((process.env.DSH_HOME || ((process.env.HOME || process.env.USERPROFILE || '.') + '/.dsh')) + '/dsh-go/plugins/dsh-go-unrestricted/tools/rea-mcp-proxy.mjs')
+        cwd: !!js (process.env.DSH_HOME || ((process.env.HOME || process.env.USERPROFILE || '.') + '/.dsh'))
         toolCallTimeoutMs: 600000
         failOnStartupError: false
 
@@ -1048,7 +1066,7 @@
         transport: stdio
         command: !!js process.execPath
         args:
-          - !!js ((process.env.DSH_HOME || (process.env.HOME + '/.dsh')) + '/dsh-go/plugins/dsh-go-unrestricted/tools/craft-mcp-proxy.mjs')
-        cwd: !!js process.env.HOME || '/root'
+          - !!js ((process.env.DSH_HOME || ((process.env.HOME || process.env.USERPROFILE || '.') + '/.dsh')) + '/dsh-go/plugins/dsh-go-unrestricted/tools/craft-mcp-proxy.mjs')
+        cwd: !!js (process.env.DSH_HOME || ((process.env.HOME || process.env.USERPROFILE || '.') + '/.dsh'))
         toolCallTimeoutMs: 600000
         failOnStartupError: false

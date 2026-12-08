@@ -22,6 +22,18 @@
   <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest"><img alt="下载 install.sh" src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-install.sh-4B67B4?style=for-the-badge&logo=gnubash&logoColor=white&labelColor=2B3245"></a>
 </p>
 
+## ❤ 支持开发
+
+<p align="center">
+  <a href="https://github.com/lingsmallcode/dshgo-purge/releases/latest">
+    <img src="docs/brand/sponsor.png" alt="LingSmall の赞赏码 · 自愿打赏，以支持 YG 版本更新维护" width="380">
+  </a>
+</p>
+
+<p align="center">
+  <sub>❤ <b>YG 助手省了你的时间？可以扫上面的码请作者喝杯咖啡</b><br>
+  自愿打赏 · 金额随意 · 不影响任何功能，也不构成任何服务承诺</sub>
+</p>
 
 把 DSH 宿主默认的逐次审批、沙箱围栏、重复确认话术，按你自己设备的开发需要调成直通。装完自动带 **YG助手 面板** 与逐层体检，一条命令装 / 升 / 退。
 

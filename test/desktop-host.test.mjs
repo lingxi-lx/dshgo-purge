@@ -101,14 +101,21 @@ test('desktop-shell 键指向真实主进程入口', () => {
     fs.writeFileSync(path.join(appDir, 'main.js'), 'module.exports = {};\n');
 
     const { resources } = resourcesFromAiBase(opened.aiBase);
-    assert.equal(resources, fx.resources, '要能从 aiBase 反推回 resources');
+    // Windows 上 fixture 目录名是 Resources、代码按资源目录常量回推得到 resources，
+    // 文件系统不区分大小写、字符串比较区分 —— 这里按平台归一后再比。
+    const norm = (p) => (process.platform === 'win32' ? path.resolve(p).toLowerCase() : path.resolve(p));
+    assert.equal(norm(resources), norm(fx.resources), '要能从 aiBase 反推回 resources');
 
     const entry = desktopShellEntry(opened.aiBase);
     assert.equal(entry.state, 'resolved');
-    assert.equal(entry.file, path.join(appDir, 'main.js'));
+    assert.equal(norm(entry.file), norm(path.join(appDir, 'main.js')));
 
     const files = targetFiles(opened.aiBase, path.join(fx.root, 'home'));
-    assert.equal(files['desktop-shell'], path.join(appDir, 'main.js'), 'targetFiles 要真的带上这个键');
+    assert.equal(
+      norm(files['desktop-shell']),
+      norm(path.join(appDir, 'main.js')),
+      'targetFiles 要真的带上这个键',
+    );
   } finally {
     fs.rmSync(fx.root, { recursive: true, force: true });
   }
@@ -181,6 +188,54 @@ test('swap:true 解包后立刻挪走归档，Electron 才会读解包目录', (
     const again = openDesktopHost({ executable: fx.exe });
     assert.equal(again.reason, 'already-usable');
     assert.equal(again.extracted, false);
+  } finally {
+    fs.rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+// —— 1.0.7 修的缺陷：解包目录可用 + 归档没变这条快速分支以前直接 return，
+//    swap:true 被整条丢掉，于是「点了应用、重启了、什么都没变」。
+test('归档未变的快速分支也必须执行 swap', () => {
+  const fx = makeFixture();
+  try {
+    // 第一次不带 swap：解包成功，但 asar 留在原地压着
+    const first = openDesktopHost({ executable: fx.exe });
+    assert.equal(first.extracted, true);
+    assert.equal(fs.existsSync(path.join(fx.resources, 'app.asar')), true);
+
+    // 第二次走「目录可用 + 归档未变」快速分支，带 swap 就必须真挪走
+    const second = openDesktopHost({ executable: fx.exe, swap: true });
+    assert.equal(second.reason, 'archive-unchanged', `应走快速分支，实际 ${second.reason}`);
+    assert.equal(second.swapped, true, '快速分支也必须挪走归档');
+    assert.equal(fs.existsSync(path.join(fx.resources, 'app.asar')), false);
+    assert.ok(fs.existsSync(path.join(fx.resources, 'app.asar.bak')));
+  } finally {
+    fs.rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test('没要 swap 就不许动归档', () => {
+  const fx = makeFixture();
+  try {
+    openDesktopHost({ executable: fx.exe });
+    const second = openDesktopHost({ executable: fx.exe });
+    assert.equal(second.swapped, false);
+    assert.equal(fs.existsSync(path.join(fx.resources, 'app.asar')), true, '默认不能动归档');
+  } finally {
+    fs.rmSync(fx.root, { recursive: true, force: true });
+  }
+});
+
+test('dryRun 配 swap 也不许改名字', () => {
+  const fx = makeFixture();
+  try {
+    openDesktopHost({ executable: fx.exe });
+    const r = openDesktopHost({ executable: fx.exe, swap: true, dryRun: true });
+    assert.equal(r.reason, 'archive-unchanged');
+    assert.equal(r.swapped, false, 'dryRun 只算不动盘');
+    assert.equal(r.swapReason, 'dry-run');
+    assert.equal(fs.existsSync(path.join(fx.resources, 'app.asar')), true);
+    assert.equal(fs.existsSync(path.join(fx.resources, 'app.asar.bak')), false);
   } finally {
     fs.rmSync(fx.root, { recursive: true, force: true });
   }
